@@ -1,6 +1,29 @@
 (() => {
   const PROJECTS = [
     {
+      id: "adult-income-pipeline",
+      title: "Adult Income ML Pipeline",
+      category: "ml",
+      categoryLabel: "Flagship End-to-End ML",
+      live: false,
+      badgeText: "ROC-AUC 0.926",
+      featured: true,
+      summary:
+        "Production-style ML pipeline on 48,790 UCI Adult records: 5-fold Stratified CV (4 models), leak-free OOF threshold tuning, calibration, fairness audit, CLI, FastAPI, Docker & GitHub Actions CI.",
+      tags: ["Scikit-learn", "HistGradientBoosting", "FastAPI", "Docker", "Fairness Audit", "CI/CD"],
+      workflow: [
+        "Benchmarked 4 models with 5-fold Stratified CV on 39,032 training rows: Dummy (0.500), LogisticRegression (0.9056), RandomForest (0.9181), HistGradientBoosting (0.9280 ROC-AUC).",
+        "Tuned F1 decision threshold strictly on out-of-fold train predictions (0.50 → 0.36), lifting held-out F1 from 0.7099 to 0.7256 and Recall from 0.6567 to 0.7783 (ROC-AUC 0.9260, PR-AUC 0.8208, Brier 0.0897).",
+        "Generated 6 visual reports including probability calibration curve, permutation feature importance, and subgroup fairness slice audit by sex (Female ROC-AUC 0.9364 vs Male 0.9092).",
+        "Packaged with modular src/ code, CLI predictor, FastAPI + Pydantic v2 endpoints, Dockerfile, unit tests, and GitHub Actions CI (Python 3.11 & 3.12)."
+      ],
+      limitation:
+        "Educational benchmark on 1994 US Census data; exhibits subgroup TPR/FPR gaps under a single global threshold and should never be used for credit, hiring, or high-impact decisions.",
+      runCmd: "git clone https://github.com/m0hamedatef33/adult-income-ml-pipeline.git && cd adult-income-ml-pipeline && pip install -r requirements-dev.txt && python -m adult_income.train",
+      repoUrl: "https://github.com/m0hamedatef33/adult-income-ml-pipeline",
+      liveUrl: null
+    },
+    {
       id: "ciphers-lab",
       title: "Classical Ciphers Lab",
       category: "webapp",
@@ -30,7 +53,7 @@
       live: false,
       featured: false,
       summary:
-        "Exploratory analysis and a Scikit-learn preprocessing + balanced Logistic Regression baseline predicting income bands (<=50K / >50K).",
+        "Executed notebook with EDA plots and a Scikit-learn preprocessing + balanced Logistic Regression baseline predicting income bands (Accuracy 0.8045, ROC-AUC 0.9022, >50K F1 0.68 on 9,758 test rows).",
       tags: ["Python", "Scikit-learn", "Pipeline", "ColumnTransformer", "EDA"],
       workflow: [
         "Explored demographic distributions, categorical cardinalities, and missing values in the Adult Census dataset.",
@@ -215,7 +238,7 @@
       card.innerHTML = `
         <div class="project-top">
           <span class="project-cat">${p.categoryLabel}</span>
-          ${p.live ? '<span class="live-badge">LIVE</span>' : ""}
+          ${p.live ? '<span class="live-badge">LIVE</span>' : (p.badgeText ? `<span class="live-badge">${p.badgeText}</span>` : "")}
         </div>
         <h3>${p.title}</h3>
         <p>${p.summary}</p>
